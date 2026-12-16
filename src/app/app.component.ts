@@ -37,7 +37,7 @@ export class AppComponent {
 	}
 
 	onCrChanged(): void {
-	this.reload();
+		this.reload();
 	}
 
 	/** Destroy + recreate the panes so they re-load as the newly selected user. */

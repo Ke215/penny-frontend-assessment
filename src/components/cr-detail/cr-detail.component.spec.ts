@@ -33,168 +33,156 @@ describe('CrDetailComponent', () => {
 		expect(approveBtn.disabled).toBe(true);
 	});
 	it('does not offer Reject to a read-only viewer', async () => {
-	const fixture = await render(users.viewer, 'CR-1');
+		const fixture = await render(users.viewer, 'CR-1');
 
-	const rejectSection =
-		fixture.nativeElement.querySelector('.cr-actions__reject');
+		const rejectSection = fixture.nativeElement.querySelector('.cr-actions__reject');
 
-	expect(rejectSection).toBeNull();
-});
-it('does not reject when the rejection reason is empty', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(rejectSection).toBeNull();
+	});
+	it('does not reject when the rejection reason is empty', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	const api = TestBed.inject(CrApiService);
-	const rejectSpy = jest.spyOn(api, 'reject');
+		const api = TestBed.inject(CrApiService);
+		const rejectSpy = jest.spyOn(api, 'reject');
 
-	await fixture.componentInstance.reject();
-	fixture.detectChanges();
+		await fixture.componentInstance.reject();
+		fixture.detectChanges();
 
-	expect(rejectSpy).not.toHaveBeenCalled();
-	expect(fixture.componentInstance.rejectControl.invalid).toBe(true);
+		expect(rejectSpy).not.toHaveBeenCalled();
+		expect(fixture.componentInstance.rejectControl.invalid).toBe(true);
 
-	const error =
-		fixture.nativeElement.querySelector('.cr-actions__reason-error');
+		const error = fixture.nativeElement.querySelector('.cr-actions__reason-error');
 
-	expect(error.textContent).toContain('Please enter a reason');
-});
-it('keeps the CR unchanged and shows an error when approval fails', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(error.textContent).toContain('Please enter a reason');
+	});
+	it('keeps the CR unchanged and shows an error when approval fails', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	const api = TestBed.inject(CrApiService);
-	api.failNext = true;
+		const api = TestBed.inject(CrApiService);
+		api.failNext = true;
 
-	await fixture.componentInstance.approve();
-	fixture.detectChanges();
+		await fixture.componentInstance.approve();
+		fixture.detectChanges();
 
-	expect(fixture.componentInstance.detail?.status)
-		.toBe('PENDING_APPROVAL');
+		expect(fixture.componentInstance.detail?.status).toBe('PENDING_APPROVAL');
 
-	expect(fixture.componentInstance.submitting)
-		.toBe(false);
+		expect(fixture.componentInstance.submitting).toBe(false);
 
-	const error =
-		fixture.nativeElement.querySelector('.cr-actions__error');
+		const error = fixture.nativeElement.querySelector('.cr-actions__error');
 
-	expect(error.textContent).toContain('Network error');
-});
-it('prevents duplicate approval while a request is submitting', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(error.textContent).toContain('Network error');
+	});
+	it('prevents duplicate approval while a request is submitting', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	const api = TestBed.inject(CrApiService);
-	api.latencyMs = 50;
+		const api = TestBed.inject(CrApiService);
+		api.latencyMs = 50;
 
-	const approveSpy = jest.spyOn(api, 'approve');
+		const approveSpy = jest.spyOn(api, 'approve');
 
-	const firstRequest = fixture.componentInstance.approve();
+		const firstRequest = fixture.componentInstance.approve();
 
-	fixture.detectChanges();
+		fixture.detectChanges();
 
-	const approveButton: HTMLButtonElement =
-		fixture.nativeElement.querySelector('.cr-actions__approve');
+		const approveButton: HTMLButtonElement = fixture.nativeElement.querySelector('.cr-actions__approve');
 
-	expect(approveButton.disabled).toBe(true);
+		expect(approveButton.disabled).toBe(true);
 
-	const secondRequest = fixture.componentInstance.approve();
+		const secondRequest = fixture.componentInstance.approve();
 
-	expect(approveSpy).toHaveBeenCalledTimes(1);
+		expect(approveSpy).toHaveBeenCalledTimes(1);
 
-	await Promise.all([firstRequest, secondRequest]);
-});
-it('renders the approval timeline in chronological order', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		await Promise.all([firstRequest, secondRequest]);
+	});
+	it('renders the approval timeline in chronological order', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	const text = fixture.nativeElement.textContent;
+		const text = fixture.nativeElement.textContent;
 
-	const createIndex = text.indexOf('CREATE');
-	const submitIndex = text.indexOf('SUBMIT');
-	const approvalIndex = text.indexOf('SEND_FOR_APPROVAL');
+		const createIndex = text.indexOf('CREATE');
+		const submitIndex = text.indexOf('SUBMIT');
+		const approvalIndex = text.indexOf('SEND_FOR_APPROVAL');
 
-	expect(createIndex).toBeGreaterThan(-1);
-	expect(submitIndex).toBeGreaterThan(createIndex);
-	expect(approvalIndex).toBeGreaterThan(submitIndex);
-});
-it('does not reject when the rejection reason is empty', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(createIndex).toBeGreaterThan(-1);
+		expect(submitIndex).toBeGreaterThan(createIndex);
+		expect(approvalIndex).toBeGreaterThan(submitIndex);
+	});
+	it('does not reject when the rejection reason is empty', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	const api = TestBed.inject(CrApiService);
-	const rejectSpy = jest.spyOn(api, 'reject');
+		const api = TestBed.inject(CrApiService);
+		const rejectSpy = jest.spyOn(api, 'reject');
 
-	await fixture.componentInstance.reject();
-	fixture.detectChanges();
+		await fixture.componentInstance.reject();
+		fixture.detectChanges();
 
-	expect(fixture.componentInstance.rejectControl.invalid).toBe(true);
-	expect(rejectSpy).not.toHaveBeenCalled();
-});
-it('updates the CR to approved after a successful approval', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(fixture.componentInstance.rejectControl.invalid).toBe(true);
+		expect(rejectSpy).not.toHaveBeenCalled();
+	});
+	it('updates the CR to approved after a successful approval', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	await fixture.componentInstance.approve();
-	fixture.detectChanges();
+		await fixture.componentInstance.approve();
+		fixture.detectChanges();
 
-	expect(fixture.componentInstance.detail?.status).toBe('APPROVED');
-	expect(fixture.nativeElement.textContent).toContain('APPROVED');
-});
-it('keeps the CR unchanged and shows an error when approval fails', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(fixture.componentInstance.detail?.status).toBe('APPROVED');
+		expect(fixture.nativeElement.textContent).toContain('APPROVED');
+	});
+	it('keeps the CR unchanged and shows an error when approval fails', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	const api = TestBed.inject(CrApiService);
-	api.failNext = true;
+		const api = TestBed.inject(CrApiService);
+		api.failNext = true;
 
-	await fixture.componentInstance.approve();
-	fixture.detectChanges();
+		await fixture.componentInstance.approve();
+		fixture.detectChanges();
 
-	expect(fixture.componentInstance.detail?.status)
-		.toBe('PENDING_APPROVAL');
+		expect(fixture.componentInstance.detail?.status).toBe('PENDING_APPROVAL');
 
-	expect(fixture.componentInstance.submitting).toBe(false);
+		expect(fixture.componentInstance.submitting).toBe(false);
 
-	expect(fixture.nativeElement.textContent)
-		.toContain('Network error');
-});
-it('prevents duplicate approval while an action is submitting', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(fixture.nativeElement.textContent).toContain('Network error');
+	});
+	it('prevents duplicate approval while an action is submitting', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	const api = TestBed.inject(CrApiService);
-	api.latencyMs = 50;
+		const api = TestBed.inject(CrApiService);
+		api.latencyMs = 50;
 
-	const approveSpy = jest.spyOn(api, 'approve');
+		const approveSpy = jest.spyOn(api, 'approve');
 
-	const firstRequest = fixture.componentInstance.approve();
+		const firstRequest = fixture.componentInstance.approve();
 
-	fixture.detectChanges();
+		fixture.detectChanges();
 
-	expect(fixture.componentInstance.submitting).toBe(true);
+		expect(fixture.componentInstance.submitting).toBe(true);
 
-	const approveButton: HTMLButtonElement =
-		fixture.nativeElement.querySelector('.cr-actions__approve');
+		const approveButton: HTMLButtonElement = fixture.nativeElement.querySelector('.cr-actions__approve');
 
-	expect(approveButton.disabled).toBe(true);
+		expect(approveButton.disabled).toBe(true);
 
-	const secondRequest = fixture.componentInstance.approve();
+		const secondRequest = fixture.componentInstance.approve();
 
-	expect(approveSpy).toHaveBeenCalledTimes(1);
+		expect(approveSpy).toHaveBeenCalledTimes(1);
 
-	await Promise.all([firstRequest, secondRequest]);
+		await Promise.all([firstRequest, secondRequest]);
 
-	fixture.detectChanges();
+		fixture.detectChanges();
 
-	expect(fixture.componentInstance.submitting).toBe(false);
-});
-it('rejects the CR when a valid reason is provided', async () => {
-	const fixture = await render(users.approver, 'CR-1');
+		expect(fixture.componentInstance.submitting).toBe(false);
+	});
+	it('rejects the CR when a valid reason is provided', async () => {
+		const fixture = await render(users.approver, 'CR-1');
 
-	fixture.componentInstance.rejectControl.setValue(
-		'The requested change is not approved'
-	);
+		fixture.componentInstance.rejectControl.setValue('The requested change is not approved');
 
-	await fixture.componentInstance.reject();
-	fixture.detectChanges();
+		await fixture.componentInstance.reject();
+		fixture.detectChanges();
 
-	expect(fixture.componentInstance.detail?.status).toBe('REJECTED');
+		expect(fixture.componentInstance.detail?.status).toBe('REJECTED');
 
-	expect(fixture.nativeElement.textContent).toContain('REJECTED');
+		expect(fixture.nativeElement.textContent).toContain('REJECTED');
 
-	expect(fixture.nativeElement.textContent)
-		.toContain('The requested change is not approved');
-});
+		expect(fixture.nativeElement.textContent).toContain('The requested change is not approved');
+	});
 });

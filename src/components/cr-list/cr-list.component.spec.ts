@@ -32,38 +32,33 @@ describe('CrListComponent', () => {
 	});
 
 	it('filters the rendered rows by status', async () => {
-	const fixture = await render(users.approver);
+		const fixture = await render(users.approver);
 
-	const filter: HTMLSelectElement =
-		fixture.nativeElement.querySelector('.cr-list__filter');
+		const filter: HTMLSelectElement = fixture.nativeElement.querySelector('.cr-list__filter');
 
-	filter.value = 'DRAFT';
-	filter.dispatchEvent(new Event('change'));
+		filter.value = 'DRAFT';
+		filter.dispatchEvent(new Event('change'));
 
-	fixture.detectChanges();
+		fixture.detectChanges();
 
-	const rows = fixture.nativeElement.querySelectorAll('.cr-list__row');
+		const rows = fixture.nativeElement.querySelectorAll('.cr-list__row');
 
-	expect(rows.length).toBe(1);
-	expect(rows[0].textContent).toContain('CR-3');
-	expect(rows[0].textContent).toContain('DRAFT');
-});
-it('shows an empty message when the selected status has no matches', async () => {
-	const fixture = await render(users.approver);
+		expect(rows.length).toBe(1);
+		expect(rows[0].textContent).toContain('CR-3');
+		expect(rows[0].textContent).toContain('DRAFT');
+	});
+	it('shows an empty message when the selected status has no matches', async () => {
+		const fixture = await render(users.approver);
 
-	const filter: HTMLSelectElement =
-		fixture.nativeElement.querySelector('.cr-list__filter');
+		const filter: HTMLSelectElement = fixture.nativeElement.querySelector('.cr-list__filter');
 
-	filter.value = 'SUBMITTED';
-	filter.dispatchEvent(new Event('change'));
-	fixture.detectChanges();
+		filter.value = 'SUBMITTED';
+		filter.dispatchEvent(new Event('change'));
+		fixture.detectChanges();
 
-	expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(0);
+		expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(0);
 
-	const emptyMessage = fixture.nativeElement.querySelector('.cr-list__empty');
-	expect(emptyMessage.textContent).toContain(
-		'No change requests match this status.'
-	);
-});
-
+		const emptyMessage = fixture.nativeElement.querySelector('.cr-list__empty');
+		expect(emptyMessage.textContent).toContain('No change requests match this status.');
+	});
 });
