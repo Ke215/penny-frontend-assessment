@@ -5,8 +5,9 @@
 
 ## 1. What I changed
 <!-- Grouped by task: bugs fixed and features implemented (component + template). -->
-
--
+Task 1: 
+- Updated the computeDiff() logic to classify a line item as changed when either its quantity or unit price differs from the baseline. 
+- Updated the Change Request detail page so the Approve action depends on both the Change Request status and the current user's permissions.
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
