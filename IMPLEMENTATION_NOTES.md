@@ -9,6 +9,17 @@ Task 1:
 - Updated the computeDiff() logic to classify a line item as changed when either its quantity or unit price differs from the baseline. 
 - Updated the Change Request detail page so the Approve action depends on both the Change Request status and the current user's permissions.
 
+Task 2:
+- Implemented the status filter in cr-list.component.ts by updating the visibleRows getter.
+
+Task 3:
+- Updated the Change Request approval timeline to display audit entries in chronological order, from oldest to newest.
+- Updated the Reject action so it respects both the Change Request status and the current user's permissions.
+- Added required validation to the rejection reason field using Angular's `Validators.required`.
+- Implemented the Approve and Reject actions using the provided `CrApiService`. 
+- Added a `changed` output event to the Change Request detail component so the parent component is notified after a successful Approve or Reject action.
+
+
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
 template. -->
