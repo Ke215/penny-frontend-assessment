@@ -19,6 +19,12 @@ Task 3:
 - Implemented the Approve and Reject actions using the provided `CrApiService`. 
 - Added a `changed` output event to the Change Request detail component so the parent component is notified after a successful Approve or Reject action.
 
+Task 4:
+- Updated the Change Request detail component to respond when the selected Change Request ID changes.
+- Updated the user-switching behavior so the currently selected Change Request is cleared when the acting user changes.
+- Added UI state when selected status filter has no matching results.
+- Added a no-selection UI state when switching users. 
+
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the

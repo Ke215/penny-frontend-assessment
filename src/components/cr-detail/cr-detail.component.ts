@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges } from '@angular/core';import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';import { CrApiService } from '../../api/cr-api.service';
 import { SessionService } from '../../session/session.service';
 import { CrDetail, TimelineEntry } from '../../models/cr.models';
@@ -19,7 +19,7 @@ import { canApprovePolicy } from '../../common/permissions';
 	templateUrl: './cr-detail.component.html',
 	
 })
-export class CrDetailComponent implements OnInit {
+export class CrDetailComponent implements OnInit, OnChanges {
 	@Input() id!: string;
 	@Output() changed = new EventEmitter<void>();
 
@@ -33,6 +33,12 @@ export class CrDetailComponent implements OnInit {
 
 	ngOnInit(): void {
 		void this.load();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+	if (changes['id'] && !changes['id'].firstChange) {
+		void this.load();
+		}
 	}
 
 	async load(): Promise<void> {
@@ -127,7 +133,7 @@ export class CrDetailComponent implements OnInit {
 
 		this.state = { status: 'loaded', data: updated };
 		this.changed.emit();
-		
+
 	} catch (err) {
 		this.actionError = (err as Error).message;
 	} finally {
