@@ -25,6 +25,20 @@ Task 4:
 - Added UI state when selected status filter has no matching results.
 - Added a no-selection UI state when switching users. 
 
+Task 5:
+-Added component and DOM tests to verify the behavior implemented in the Change Request list and detail views.
+
+- **List rendering test:** verifies that the list renders the expected number of Change Requests available to the current user's organization.
+- **Empty list test:** verifies that when an organization has no Change Requests, the empty-state message is displayed and the table is not rendered.
+- **Status filter test:** verifies that selecting a status such as `DRAFT` filters the rendered table and displays only Change Requests with that status.
+- **Filtered empty-state test:** verifies that when the selected status has no matching Change Requests, no rows are rendered and the user sees the message `No change requests match this status.`
+- **Read-only permission test:** verifies that a read-only viewer can access the Change Request detail but is not offered the Reject action. This complements the existing test that confirms the Approve action is disabled for a read-only viewer.
+- **Chronological timeline test:** verifies that audit entries are rendered in the correct order from oldest to newest, such as `CREATE → SUBMIT → SEND_FOR_APPROVAL`.
+- **Reject validation test:** verifies that an empty rejection reason keeps the form invalid and prevents the Reject API from being called.
+- **Approve success test:** verifies that a successful approval updates the Change Request status to `APPROVED` and that the updated status is rendered in the UI.
+- **Approval failure test:** simulates an API failure and verifies that the Change Request remains `PENDING_APPROVAL`, the error is displayed, and the submitting state is reset.
+- **Duplicate approval prevention test:** simulates a slow API response and verifies that the Approve action is disabled while submitting and that a second approval request is not sent.
+- **Reject success test:** verifies that providing a valid rejection reason successfully changes the Change Request status to `REJECTED` and renders the rejection information in the detail view.
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
